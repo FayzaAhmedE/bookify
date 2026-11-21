@@ -1,5 +1,5 @@
 import 'package:bookify/features/splash/presentation/views/widgets/splash_view_body.dart';
-import 'package:bookify/home_page.dart';
+import 'package:bookify/features/home/presentation/views/home_page.dart';
 import 'package:flutter/material.dart';
 
 class SplashView extends StatelessWidget {
@@ -8,7 +8,7 @@ class SplashView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: const SplashViewBody(nextScreen: HomePage(),),
+      body: const SplashViewBody(nextScreen: HomeView(),),
     );
   }
 }

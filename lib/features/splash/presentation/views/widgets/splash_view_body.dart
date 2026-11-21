@@ -1,7 +1,11 @@
 import 'dart:async';
+
+import 'package:bookify/constants.dart';
 import 'package:bookify/core/utilis/assets_data.dart';
+import 'package:bookify/features/home/presentation/views/home_page.dart';
 import 'package:bookify/features/splash/presentation/views/widgets/smile_arc_painter.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class SplashViewBody extends StatefulWidget {
   final Widget nextScreen;
@@ -23,43 +27,11 @@ class _SplashViewBodyState extends State<SplashViewBody>
   void initState() {
     super.initState();
 
-    controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2000),
-    );
+    initSplashAnimation();
 
-    logoFade = CurvedAnimation(
-      parent: controller,
-      curve: const Interval(0.0, 0.5, curve: Curves.easeOut),
-    );
-
-    logoScale = Tween<double>(begin: 0.85, end: 1.0).animate(
-      CurvedAnimation(
-        parent: controller,
-        curve: const Interval(0.0, 0.5, curve: Curves.easeOutCubic),
-      ),
-    );
-
-    smileProgress = CurvedAnimation(
-      parent: controller,
-      curve: const Interval(0.45, 1.0, curve: Curves.easeInOut),
-    );
-
-    controller.forward();
-
-    Timer(const Duration(seconds: 3), () {
-      if (!mounted) return;
-      Navigator.of(context).pushReplacement(
-        PageRouteBuilder(
-          transitionDuration: const Duration(milliseconds: 450),
-          pageBuilder: (_, _, _) => widget.nextScreen,
-          transitionsBuilder: (_, animation, _, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
-        ),
-      );
-    });
+    navigateToHome();
   }
+
 
   @override
   void dispose() {
@@ -108,5 +80,41 @@ class _SplashViewBodyState extends State<SplashViewBody>
       ),
     );
   }
-}
 
+  void initSplashAnimation() {
+    controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2000),
+    );
+
+    logoFade = CurvedAnimation(
+      parent: controller,
+      curve: const Interval(0.0, 0.5, curve: Curves.easeOut),
+    );
+
+    logoScale = Tween<double>(begin: 0.85, end: 1.0).animate(
+      CurvedAnimation(
+        parent: controller,
+        curve: const Interval(0.0, 0.5, curve: Curves.easeOutCubic),
+      ),
+    );
+
+    smileProgress = CurvedAnimation(
+      parent: controller,
+      curve: const Interval(0.45, 1.0, curve: Curves.easeInOut),
+    );
+
+    controller.forward();
+
+  }
+  
+  void navigateToHome() {
+     Future.delayed(const Duration(seconds: 3), () {
+      Get.to(
+        (const HomeView()),
+        transition: Transition.fadeIn,
+        duration: kTransitionDuration,
+      );
+    });
+  }
+}
