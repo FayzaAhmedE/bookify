@@ -1,17 +1,112 @@
+import 'dart:async';
+import 'package:bookify/core/utilis/assets_data.dart';
+import 'package:bookify/features/splash/presentation/views/widgets/smile_arc_painter.dart';
 import 'package:flutter/material.dart';
 
-class SplashViewBody extends StatelessWidget {
-  const SplashViewBody({
-    super.key,
-  });
+class SplashViewBody extends StatefulWidget {
+  final Widget nextScreen;
+
+  const SplashViewBody({super.key, required this.nextScreen});
+
+  @override
+  State<SplashViewBody> createState() => _SplashViewBodyState();
+}
+
+class _SplashViewBodyState extends State<SplashViewBody>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController controller;
+  late final Animation<double> logoFade;
+  late final Animation<double> logoScale;
+  late final Animation<double> smileProgress;
+
+  @override
+  void initState() {
+    super.initState();
+
+    controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2000),
+    );
+
+    logoFade = CurvedAnimation(
+      parent: controller,
+      curve: const Interval(0.0, 0.5, curve: Curves.easeOut),
+    );
+
+    logoScale = Tween<double>(begin: 0.85, end: 1.0).animate(
+      CurvedAnimation(
+        parent: controller,
+        curve: const Interval(0.0, 0.5, curve: Curves.easeOutCubic),
+      ),
+    );
+
+    smileProgress = CurvedAnimation(
+      parent: controller,
+      curve: const Interval(0.45, 1.0, curve: Curves.easeInOut),
+    );
+
+    controller.forward();
+
+    Timer(const Duration(seconds: 3), () {
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        PageRouteBuilder(
+          transitionDuration: const Duration(milliseconds: 450),
+          pageBuilder: (_, _, _) => widget.nextScreen,
+          transitionsBuilder: (_, animation, _, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+        ),
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Center(child: Image.asset('assets/images/logo_white.png', width: 400, height: 400)),
-      ],
+    return Center(
+      child: AnimatedBuilder(
+        animation: controller,
+        builder: (context, _) {
+          return Stack(
+            alignment: Alignment.center,
+            children: [
+              Opacity(
+                opacity: logoFade.value,
+                child: Transform.scale(
+                  scale: logoScale.value,
+                  child: Image.asset(
+                    AssetsData.logo,
+                    width: 320,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+
+              Transform.translate(
+                offset: const Offset(-22, 63),
+                child: SizedBox(
+                  width: 46,
+                  height: 18,
+                  child: CustomPaint(
+                    painter: SmileArcPainter(
+                      progress: smileProgress.value,
+                      color: Colors.white,
+                      strokeWidth: 2.5,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 }
+
