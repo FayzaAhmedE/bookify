@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
 import '../constants/app_sizes.dart';
 import 'app_colors.dart';
 
@@ -61,6 +63,8 @@ class AppTheme {
 
   static ThemeData get darkTheme {
     return ThemeData(
+      textTheme: ThemeData.dark(useMaterial3: true).textTheme
+          .apply(fontFamily: GoogleFonts.montserrat().fontFamily),
       useMaterial3: true,
       brightness: Brightness.dark,
       primaryColor: AppColors.primary,

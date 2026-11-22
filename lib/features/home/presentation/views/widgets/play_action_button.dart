@@ -1,0 +1,21 @@
+import 'package:bookify/core/constants/app_sizes.dart';
+import 'package:bookify/core/theme/app_colors.dart';
+import 'package:flutter/material.dart';
+
+class PlayActionButton extends StatelessWidget {
+  const PlayActionButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(AppSizes.radiusFull),
+                  color: AppColors.primary.withValues(alpha: 0.4),
+                ),
+                child: IconButton(
+                  onPressed: () {},
+                  icon: const Icon(Icons.play_arrow),
+                ),
+              );
+  }
+}

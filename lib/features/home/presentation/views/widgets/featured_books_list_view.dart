@@ -1,4 +1,5 @@
 import 'package:bookify/core/constants/app_sizes.dart';
+import 'package:bookify/core/utils/extensions.dart';
 import 'package:bookify/features/home/presentation/views/widgets/featured_item_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -7,7 +8,8 @@ class FeaturedBooksListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
+    return SizedBox(
+      height: context.screenHeight * 0.35,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: 4,
