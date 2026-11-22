@@ -1,7 +1,6 @@
 import 'dart:async';
 
-import 'package:bookify/constants.dart';
-import 'package:bookify/core/utilis/assets_data.dart';
+import 'package:bookify/core/constants/assets_data.dart';
 import 'package:bookify/features/home/presentation/views/home_page.dart';
 import 'package:bookify/features/splash/presentation/views/widgets/smile_arc_painter.dart';
 import 'package:flutter/material.dart';
@@ -113,7 +112,7 @@ class _SplashViewBodyState extends State<SplashViewBody>
       Get.to(
         (const HomeView()),
         transition: Transition.fadeIn,
-        duration: kTransitionDuration,
+        duration: const Duration(milliseconds: 300),
       );
     });
   }
