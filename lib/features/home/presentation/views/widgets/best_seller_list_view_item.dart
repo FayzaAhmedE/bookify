@@ -3,7 +3,9 @@ import 'package:bookify/core/constants/app_sizes.dart';
 import 'package:bookify/core/constants/assets_data.dart';
 import 'package:bookify/core/theme/app_text_styles.dart';
 import 'package:bookify/core/utils/extensions.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart' show FontAwesomeIcons, FaIcon;
+import 'package:bookify/features/home/presentation/views/book_details_view.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart'
+    show FontAwesomeIcons, FaIcon;
 import 'package:material_ui/material_ui.dart';
 
 class BestSellerListViewItem extends StatelessWidget {
@@ -56,11 +58,25 @@ class BestSellerListViewItem extends StatelessWidget {
                       ),
                     ),
                     const Spacer(),
-                    const FaIcon(FontAwesomeIcons.solidStar, color: Colors.yellow, size: 18,),
+                    const FaIcon(
+                      FontAwesomeIcons.solidStar,
+                      color: Colors.yellow,
+                      size: 18,
+                    ),
                     AppSizes.gapW6,
-                    Text('4.8  ', style: AppTextStyles.textStyle16.copyWith(fontWeight: FontWeight.w600)),
+                    Text(
+                      '4.8  ',
+                      style: AppTextStyles.textStyle16.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                     AppSizes.gapW6,
-                    Text('(2390)', style: AppTextStyles.textStyle16.copyWith(color: Colors.grey)),
+                    Text(
+                      '(2390)',
+                      style: AppTextStyles.textStyle16.copyWith(
+                        color: Colors.grey,
+                      ),
+                    ),
                   ],
                 ),
               ],

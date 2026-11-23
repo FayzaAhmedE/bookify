@@ -1,6 +1,6 @@
 import 'package:bookify/core/constants/app_sizes.dart';
 import 'package:bookify/core/theme/app_text_styles.dart';
-import 'package:bookify/features/home/presentation/views/widgets/best_seller_list_view_item.dart';
+import 'package:bookify/features/home/presentation/views/widgets/best_seller_list_view.dart';
 import 'package:bookify/features/home/presentation/views/widgets/custom_app_bar.dart';
 import 'package:bookify/features/home/presentation/views/widgets/featured_books_list_view.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,26 +10,26 @@ class HomeViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSizes.xl30),
-      child: Column(
-        children: [
-          const CustomAppBar(),
-          const FeaturedBooksListView(),
-          AppSizes.gapH20,
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              'Best Seller',
-              style: AppTextStyles.textStyle20,
-            ),
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Column(
+            children: [
+              const CustomAppBar(),
+              const FeaturedBooksListView(),
+              AppSizes.gapH20,
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text('Best Seller', style: AppTextStyles.textStyle20.copyWith(fontWeight: FontWeight.bold)),
+              ),
+              AppSizes.gapH20,
+            ],
           ),
-          AppSizes.gapH20,
-          const BestSellerListViewItem(),
-
-        ],
-      ),
+        ),
+        const SliverFillRemaining(
+          child: BestSellerListView(),
+        )
+      ],
     );
   }
 }
-
