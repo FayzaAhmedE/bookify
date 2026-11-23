@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:bookify/core/constants/assets_data.dart';
 import 'package:bookify/features/home/presentation/views/home_page.dart';
 import 'package:bookify/features/splash/presentation/views/widgets/smile_arc_painter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 
 class SplashViewBody extends StatefulWidget {
@@ -30,7 +30,6 @@ class _SplashViewBodyState extends State<SplashViewBody>
 
     navigateToHome();
   }
-
 
   @override
   void dispose() {
@@ -104,15 +103,21 @@ class _SplashViewBodyState extends State<SplashViewBody>
     );
 
     controller.forward();
-
   }
-  
+
   void navigateToHome() {
-     Future.delayed(const Duration(seconds: 3), () {
-      Get.to(
-        (const HomeView()),
-        transition: Transition.fadeIn,
-        duration: const Duration(milliseconds: 300),
+    Future.delayed(const Duration(seconds: 2), () {
+      if (!mounted) return;
+
+      Navigator.of(context).pushReplacement(
+        PageRouteBuilder(
+          pageBuilder: (context, animation, secondaryAnimation) =>
+              const HomeView(),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+          transitionDuration: const Duration(milliseconds: 300),
+        ),
       );
     });
   }

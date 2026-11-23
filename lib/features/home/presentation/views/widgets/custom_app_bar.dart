@@ -1,6 +1,6 @@
 import 'package:bookify/core/constants/app_sizes.dart';
 import 'package:bookify/core/constants/assets_data.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomAppBar extends StatelessWidget {
   const CustomAppBar({super.key});
@@ -12,13 +12,13 @@ class CustomAppBar extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(
-            vertical: AppSizes.lg,
+            vertical: AppSizes.lg24,
           ),
           child: Image.asset(AssetsData.logoText, width: 120),
         ),
         IconButton(
           onPressed: () {},
-          icon: const Icon(Icons.search, size: AppSizes.xl),
+          icon: const Icon(Icons.search, size: AppSizes.xl30),
         ), // Image.asset(
       ],
     );

@@ -2,7 +2,7 @@ import 'package:bookify/core/constants/app_sizes.dart';
 import 'package:bookify/core/utils/extensions.dart';
 import 'package:bookify/features/home/presentation/views/widgets/featured_cover_image.dart';
 import 'package:bookify/features/home/presentation/views/widgets/play_action_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FeaturedItemWidget extends StatelessWidget {
   const FeaturedItemWidget({super.key});
@@ -20,7 +20,7 @@ class FeaturedItemWidget extends StatelessWidget {
             children: [
               Positioned.fill(child: FeaturedCoverImage()),
               Padding(
-                padding: EdgeInsets.all(AppSizes.sm),
+                padding: EdgeInsets.all(AppSizes.sm8),
                 child: PlayActionButton(),
               ),
             ],
