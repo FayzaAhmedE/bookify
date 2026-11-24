@@ -3,6 +3,7 @@ import 'package:bookify/core/constants/app_sizes.dart';
 import 'package:bookify/core/constants/assets_data.dart';
 import 'package:bookify/core/router/app_routes.dart';
 import 'package:bookify/core/theme/app_text_styles.dart';
+import 'package:bookify/features/home/presentation/views/widgets/rating_item_widget.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart'
     show FontAwesomeIcons, FaIcon;
 import 'package:go_router/go_router.dart';
@@ -58,25 +59,7 @@ class BestSellerListViewItem extends StatelessWidget {
                           ),
                         ),
                         const Spacer(),
-                        const FaIcon(
-                          FontAwesomeIcons.solidStar,
-                          color: Colors.yellow,
-                          size: 18,
-                        ),
-                        AppSizes.gapW6,
-                        Text(
-                          '4.8  ',
-                          style: AppTextStyles.textStyle16.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        AppSizes.gapW6,
-                        Text(
-                          '(2390)',
-                          style: AppTextStyles.textStyle16.copyWith(
-                            color: Colors.grey,
-                          ),
-                        ),
+                        const RatingItemWidget(),
                       ],
                     ),
                   ],
@@ -89,3 +72,5 @@ class BestSellerListViewItem extends StatelessWidget {
     );
   }
 }
+
+

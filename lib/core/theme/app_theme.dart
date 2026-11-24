@@ -4,8 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../constants/app_sizes.dart';
 import 'app_colors.dart';
 
-class AppTheme {
-  AppTheme._();
+abstract class AppTheme {
 
   static ThemeData get darkTheme {
     return ThemeData(

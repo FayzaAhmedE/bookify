@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-class AppColors {
-  AppColors._();
+abstract class AppColors {
 
   // Primary & Secondary
   static const Color primaryDark = Color(0xff100B20);

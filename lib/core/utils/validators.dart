@@ -1,5 +1,4 @@
-class AppValidators {
-  AppValidators._();
+abstract class AppValidators {
 
   static String? requiredField(String? value, {String fieldName = 'This field'}) {
     if (value == null || value.trim().isEmpty) {

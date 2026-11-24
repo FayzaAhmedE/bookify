@@ -5,7 +5,7 @@ import 'package:bookify/features/splash/presentation/views/splash_view.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-class AppRouter {
+abstract class AppRouter {
   static final GoRouter router = GoRouter(
     routes: [
       GoRoute(

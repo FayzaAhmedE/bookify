@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'app_colors.dart';
 
 //
-class AppTextStyles {
+abstract class AppTextStyles {
   AppTextStyles._();
   static const TextStyle textStyle18 = TextStyle(
     fontSize: 18,
@@ -31,6 +31,12 @@ class AppTextStyles {
     fontWeight: FontWeight.w500,
     color: AppColors.textPrimaryLight,
   );
+  static TextStyle title24 = TextStyle(
+    fontSize: 24,
+    fontFamily: AssetsData.kGTSectraFineFont,
+    fontWeight: FontWeight.bold,
+    color: AppColors.textPrimaryLight,
+  );
 
   static TextStyle title30 = TextStyle(
     fontSize: 30,
@@ -38,7 +44,6 @@ class AppTextStyles {
     fontWeight: FontWeight.bold,
     color: AppColors.textPrimaryLight,
   );
-
 
   static const TextStyle button = TextStyle(
     fontSize: 16,
