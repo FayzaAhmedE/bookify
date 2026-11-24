@@ -1,8 +1,5 @@
+import 'package:bookify/core/router/app_router.dart';
 import 'package:bookify/core/theme/app_theme.dart';
-import 'package:bookify/features/home/presentation/views/book_details_view.dart';
-import 'package:bookify/features/home/presentation/views/home_page.dart';
-import 'package:bookify/features/splash/presentation/views/splash_view.dart';
-import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 void main() {
   runApp(const Bookify());
@@ -13,15 +10,13 @@ class Bookify extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
+      routerConfig: AppRouter.router,
       title: 'Bookify',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
-      routes:  {
-        "HomeView" :(context) => const HomeView(),
-        "BookDetailsView" :(context) => const BookDetailsView(),
-      },
-      home:  const SplashView(),
+
+      // home:  const SplashView(),
     );
   }
 }

@@ -13,6 +13,7 @@ class AppSizes {
   static const double xxl64 = 64.0;
 
   // Border Radius
+  static const double radiusSm4 = 4.0;
   static const double radiusSm8 = 8.0;
   static const double radiusMd12 = 12.0;
   static const double radiusLg20 = 20.0;

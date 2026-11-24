@@ -14,15 +14,18 @@ class BookDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: const Icon(Icons.close_rounded, color: AppColors.primaryLight),
+        leading: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 15),
+          child: IconButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            icon: const Icon(Icons.close_rounded, color: AppColors.primaryLight),
+          ),
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
+            padding: const EdgeInsets.symmetric(horizontal: 30),
             child: IconButton(
               onPressed: () {},
               icon: const Icon(

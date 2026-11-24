@@ -4,7 +4,6 @@ import 'package:bookify/core/constants/assets_data.dart';
 import 'package:bookify/features/home/presentation/views/home_page.dart';
 import 'package:bookify/features/splash/presentation/views/widgets/smile_arc_painter.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:get/get.dart';
 
 class SplashViewBody extends StatefulWidget {
   final Widget nextScreen;
