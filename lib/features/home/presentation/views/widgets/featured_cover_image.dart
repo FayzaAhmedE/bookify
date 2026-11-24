@@ -11,7 +11,7 @@ class FeaturedCoverImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(AppSizes.radiusLg20),
+                  borderRadius: BorderRadius.circular(AppSizes.radiusMd12),
                   image: DecorationImage(
                     image: AssetImage(AssetsData.testImage),
                     fit: BoxFit.cover,
