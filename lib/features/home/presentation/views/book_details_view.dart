@@ -1,11 +1,7 @@
 import 'package:bookify/core/constants/app_sizes.dart';
 import 'package:bookify/core/theme/app_colors.dart';
 import 'package:bookify/core/theme/app_text_styles.dart';
-import 'package:bookify/core/utils/extensions.dart';
 import 'package:bookify/features/home/presentation/views/widgets/books_details_section.dart';
-import 'package:bookify/features/home/presentation/views/widgets/box_action.dart';
-import 'package:bookify/features/home/presentation/views/widgets/featured_cover_image.dart';
-import 'package:bookify/features/home/presentation/views/widgets/rating_item_widget.dart';
 import 'package:bookify/features/home/presentation/views/widgets/recommendatio_list_view.dart';
 import 'package:material_ui/material_ui.dart';
 

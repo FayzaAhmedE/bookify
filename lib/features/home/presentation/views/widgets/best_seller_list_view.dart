@@ -12,7 +12,7 @@ class BestSellerListView extends StatelessWidget {
       itemBuilder: (context, index) {
         return const Padding(
           padding: EdgeInsets.only(bottom: 12),
-          child: BestSellerListViewItem(),
+          child: BookListViewItem(),
         );
       },
     );

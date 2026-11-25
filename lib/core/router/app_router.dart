@@ -1,12 +1,14 @@
 import 'package:bookify/core/router/app_routes.dart';
 import 'package:bookify/features/home/presentation/views/book_details_view.dart';
 import 'package:bookify/features/home/presentation/views/home_page.dart';
+import 'package:bookify/features/search/presentation/views/search_view.dart';
 import 'package:bookify/features/splash/presentation/views/splash_view.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 abstract class AppRouter {
   static final GoRouter router = GoRouter(
+    initialLocation: '/',
     routes: [
       GoRoute(
         path: '/',
@@ -24,6 +26,12 @@ abstract class AppRouter {
             path: AppRoutes.bookDetailsView,
             builder: (BuildContext context, GoRouterState state) {
               return const BookDetailsView();
+            },
+          ),
+          GoRoute(
+            path: AppRoutes.searchView,
+            builder: (BuildContext context, GoRouterState state) {
+              return const SearchView();
             },
           ),
         ],

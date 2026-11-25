@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
-  static const String id = "HomeView";
 
   @override
   Widget build(BuildContext context) {

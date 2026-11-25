@@ -45,9 +45,10 @@ abstract class AppTextStyles {
     color: AppColors.textPrimaryLight,
   );
 
-  static const TextStyle button = TextStyle(
-    fontSize: 16,
-    fontWeight: FontWeight.w600,
-    color: Colors.white,
+  static TextStyle button = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w900,
+    color: AppColors.primaryDark,
+    fontFamily: AssetsData.kGTSectraFineFont,
   );
 }

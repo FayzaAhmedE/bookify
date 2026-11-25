@@ -7,21 +7,21 @@ import 'package:bookify/features/home/presentation/views/widgets/rating_item_wid
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-class BestSellerListViewItem extends StatelessWidget {
-  const BestSellerListViewItem({super.key});
+class BookListViewItem extends StatelessWidget {
+  const BookListViewItem({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(0.3),
+      borderRadius: BorderRadius.circular(AppSizes.radiusSm8),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppSizes.radiusSm8),
         onTap: () {
           GoRouter.of(context).push(AppRoutes.bookDetailsView);
         },
         child: SizedBox(
-          height: 100,
+          height: 125,
           child: Row(
             children: [
               AspectRatio(
@@ -70,5 +70,4 @@ class BestSellerListViewItem extends StatelessWidget {
     );
   }
 }
-
 

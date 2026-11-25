@@ -10,26 +10,28 @@ class HomeViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(
-          child: Column(
-            children: [
-              const CustomAppBar(),
-              const FeaturedBooksListView(),
-              AppSizes.gapH20,
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text('Best Seller', style: AppTextStyles.textStyle20.copyWith(fontWeight: FontWeight.bold)),
-              ),
-              AppSizes.gapH20,
-            ],
+    return SafeArea(
+      child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: Column(
+              children: [
+                const CustomAppBar(),
+                const FeaturedBooksListView(),
+                AppSizes.gapH20,
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text('Best Seller', style: AppTextStyles.textStyle20.copyWith(fontWeight: FontWeight.bold)),
+                ),
+                AppSizes.gapH20,
+              ],
+            ),
           ),
-        ),
-        const SliverFillRemaining(
-          child: BestSellerListView(),
-        )
-      ],
+          const SliverFillRemaining(
+            child: BestSellerListView(),
+          )
+        ],
+      ),
     );
   }
 }
