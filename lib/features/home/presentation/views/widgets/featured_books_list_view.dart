@@ -14,8 +14,8 @@ class FeaturedBooksListView extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         itemCount: 4,
         itemBuilder: (context, index) {
-          return  const Padding(
-            padding:EdgeInsets.symmetric(horizontal: AppSizes.sm8),
+          return const Padding(
+            padding: EdgeInsets.symmetric(horizontal: AppSizes.sm8),
             child: FeaturedItemWidget(),
           );
         },

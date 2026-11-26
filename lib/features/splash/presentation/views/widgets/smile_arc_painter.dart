@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 class SmileArcPainter extends CustomPainter {
@@ -22,23 +23,12 @@ class SmileArcPainter extends CustomPainter {
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
 
-    final rect = Rect.fromLTWH(
-      0,
-      -size.height,
-      size.width,
-      size.height * 2,
-    );
+    final rect = Rect.fromLTWH(0, -size.height, size.width, size.height * 2);
 
     const startAngle = math.pi * 0.15;
     const sweepAngle = math.pi * 0.70;
 
-    canvas.drawArc(
-      rect,
-      startAngle,
-      sweepAngle * progress,
-      false,
-      paint,
-    );
+    canvas.drawArc(rect, startAngle, sweepAngle * progress, false, paint);
   }
 
   @override

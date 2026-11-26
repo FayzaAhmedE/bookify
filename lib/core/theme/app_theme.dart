@@ -5,7 +5,6 @@ import '../constants/app_sizes.dart';
 import 'app_colors.dart';
 
 abstract class AppTheme {
-
   static ThemeData get darkTheme {
     return ThemeData(
       textTheme: ThemeData.dark(useMaterial3: true).textTheme
@@ -29,7 +28,6 @@ abstract class AppTheme {
           ),
         ),
       ),
-     
     );
   }
 }

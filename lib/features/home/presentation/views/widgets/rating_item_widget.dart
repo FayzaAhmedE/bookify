@@ -4,9 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class RatingItemWidget extends StatelessWidget {
-  const RatingItemWidget({
-    super.key,
-  });
+  const RatingItemWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -28,11 +26,7 @@ class RatingItemWidget extends StatelessWidget {
         AppSizes.gapW6,
         Opacity(
           opacity: 0.7,
-          child: Text(
-            '(2390)',
-            style: AppTextStyles.textStyle16.copyWith(
-            ),
-          ),
+          child: Text('(2390)', style: AppTextStyles.textStyle16.copyWith()),
         ),
       ],
     );

@@ -17,4 +17,3 @@ class SearchResultListView extends StatelessWidget {
     );
   }
 }
-

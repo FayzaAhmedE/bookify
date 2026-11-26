@@ -13,7 +13,7 @@ class CustomTextField extends StatelessWidget {
         decoration: InputDecoration(
           hint: const Text('Search'),
           floatingLabelBehavior: FloatingLabelBehavior.always,
-          suffixIcon:const  Padding(
+          suffixIcon: const Padding(
             padding: EdgeInsets.symmetric(horizontal: 20),
             child: Icon(Icons.search),
           ),

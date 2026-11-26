@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 abstract class AppSizes {
-  
   // Padding & Margins
   static const double xs4 = 4.0;
   static const double sm8 = 8.0;

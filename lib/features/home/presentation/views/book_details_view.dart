@@ -41,31 +41,32 @@ class BookDetailsView extends StatelessWidget {
         ],
       ),
 
-     body: const CustomScrollView(
-      slivers: [
-        SliverFillRemaining(
-          hasScrollBody: false,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 30),
-            child: Column(
-              children: [
-                BooksDetailsSection(),
-                AppSizes.gapH20,
-                 Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'You can also see',
-                    style: AppTextStyles.textStyle18,
+      body: const CustomScrollView(
+        slivers: [
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 30),
+              child: Column(
+                children: [
+                  BooksDetailsSection(),
+                  AppSizes.gapH20,
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'You can also see',
+                      style: AppTextStyles.textStyle18,
+                    ),
                   ),
-                ),
-                 Expanded(child: AppSizes.gapH16),
-                 RecommendatioListView(),
-                AppSizes.gapH30,
-              ],
+                  Expanded(child: AppSizes.gapH16),
+                  RecommendatioListView(),
+                  AppSizes.gapH30,
+                ],
+              ),
             ),
-          ),)
-      ],
-    ),
+          ),
+        ],
+      ),
     );
   }
 }
