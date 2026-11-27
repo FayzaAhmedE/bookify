@@ -1,4 +1,4 @@
-import 'package:bookify/features/home/presentation/views/widgets/best_seller_list_view_item.dart';
+import 'package:bookify/features/home/presentation/views/widgets/newest_list_view_item.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SearchResultListView extends StatelessWidget {

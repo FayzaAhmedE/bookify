@@ -1,8 +1,8 @@
-import 'package:bookify/features/home/presentation/views/widgets/best_seller_list_view_item.dart';
+import 'package:bookify/features/home/presentation/views/widgets/newest_list_view_item.dart';
 import 'package:material_ui/material_ui.dart';
 
-class BestSellerListView extends StatelessWidget {
-  const BestSellerListView({super.key});
+class NewestListView extends StatelessWidget {
+  const NewestListView({super.key});
 
   @override
   Widget build(BuildContext context) {

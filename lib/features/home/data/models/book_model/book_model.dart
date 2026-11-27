@@ -28,6 +28,29 @@ class BookModel extends Equatable {
     ratingsCount: json['ratings_count'] as int?,
   );
 
+  factory BookModel.fromSubjectJson(Map<String, dynamic> json) {
+  final authorsList = (json['authors'] as List<dynamic>?)
+      ?.map((author) {
+        if (author is Map<String, dynamic>) {
+          return author['name']?.toString() ?? '';
+        }
+        return author.toString();
+      })
+      .where((name) => name.isNotEmpty)
+      .toList();
+
+  return BookModel(
+    authorName: (authorsList != null && authorsList.isNotEmpty)
+        ? authorsList
+        : null,
+    coverI: json['cover_id'] as int?,
+    key: json['key'] as String?,
+    title: json['title'] as String?,
+    ratingsAverage: null,
+    ratingsCount: null,
+  );
+}
+
   Map<String, dynamic> toJson() => {
     'author_name': authorName,
     'cover_i': coverI,

@@ -1,3 +1,5 @@
+import 'dart:convert' show jsonDecode;
+
 import 'package:dio/dio.dart';
 
 class ApiService {
@@ -7,7 +9,13 @@ class ApiService {
   final _baseUrl = "https://openlibrary.org/";
 
   Future<Map<String, dynamic>> get({required String endpoint}) async {
-    Response response = await _dio.get('$_baseUrl$endpoint');
-    return response.data;
+    final response = await _dio.get('$_baseUrl$endpoint');
+    if (response.data is Map<String, dynamic>) {
+      return response.data;
+    }
+    if (response.data is String) {
+      return Map<String, dynamic>.from(jsonDecode(response.data));
+    }
+    return Map<String, dynamic>.from(response.data);
   }
 }

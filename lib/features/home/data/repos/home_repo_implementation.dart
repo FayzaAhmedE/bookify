@@ -20,21 +20,46 @@ class HomeRepoImplementation implements HomeRepo {
 
       List<BookModel> books = [];
 
-      for (var item in data['docs']) {
-        books.add(BookModel.fromJson(item));
+      final List<dynamic> docs = data['docs'] ?? [];
+      for (final item in docs) {
+        if (item is Map<String, dynamic>) {
+          books.add(BookModel.fromJson(item));
+        }
       }
-      return Right(books);
+      return right(books);
     } on Exception catch (e) {
       if (e is DioException) {
         return left(ServerFailure.fromDioException(e));
       }
       return left(ServerFailure(e.toString()));
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
     }
   }
 
   @override
-  Future<Either<Failuer, List<BookModel>>> fetchFeaturedBooks() {
-    // TODO: implement fetchFeaturedBooks
-    throw UnimplementedError();
+  Future<Either<Failuer, List<BookModel>>> fetchFeaturedBooks() async {
+    try {
+      var data = await apiService.get(
+        endpoint: 'subjects/finance.json?limit=20',
+      );
+
+      List<BookModel> books = [];
+
+      final List<dynamic> works = data['works'] ?? [];
+      for (final item in works) {
+        if (item is Map<String, dynamic>) {
+          books.add(BookModel.fromSubjectJson(item));
+        }
+      }
+      return right(books);
+    } on Exception catch (e) {
+      if (e is DioException) {
+        return left(ServerFailure.fromDioException(e));
+      }
+      return left(ServerFailure(e.toString()));
+    } catch (e) {
+      return left(ServerFailure(e.toString()));
+    }
   }
 }
