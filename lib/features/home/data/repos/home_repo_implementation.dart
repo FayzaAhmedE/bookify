@@ -5,6 +5,7 @@ import 'package:bookify/core/errors/failure.dart';
 import 'package:bookify/features/home/data/models/book_model/book_model.dart';
 import 'package:bookify/features/home/data/repos/home_repo.dart';
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 
 class HomeRepoImplementation implements HomeRepo {
   final ApiService apiService;
@@ -24,7 +25,10 @@ class HomeRepoImplementation implements HomeRepo {
       }
       return Right(books);
     } on Exception catch (e) {
-      return left(ServerFailure());
+      if (e is DioException) {
+        return left(ServerFailure.fromDioException(e));
+      }
+      return left(ServerFailure(e.toString()));
     }
   }
 
