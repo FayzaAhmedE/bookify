@@ -1,4 +1,5 @@
 import 'package:bookify/core/router/app_routes.dart';
+import 'package:bookify/features/home/data/models/book_model/book_model.dart';
 import 'package:bookify/features/home/presentation/views/book_details_view.dart';
 import 'package:bookify/features/home/presentation/views/home_page.dart';
 import 'package:bookify/features/search/presentation/views/search_view.dart';
@@ -7,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 abstract class AppRouter {
+  
   static final GoRouter router = GoRouter(
     initialLocation: '/',
     routes: [
@@ -25,7 +27,7 @@ abstract class AppRouter {
           GoRoute(
             path: AppRoutes.bookDetailsView,
             builder: (BuildContext context, GoRouterState state) {
-              return const BookDetailsView();
+              return const BookDetailsView(bookModel: BookModel(),);
             },
           ),
           GoRoute(

@@ -16,7 +16,7 @@ class RecommendatioListView extends StatelessWidget {
           return const Padding(
             padding: EdgeInsets.symmetric(horizontal: 7),
             child: SizedBox(
-              child: AspectRatio(aspectRatio: 0.6, child: FeaturedCoverImage()),
+              child: AspectRatio(aspectRatio: 0.6, child: FeaturedCoverImage(img: "")),
             ),
           );
         },

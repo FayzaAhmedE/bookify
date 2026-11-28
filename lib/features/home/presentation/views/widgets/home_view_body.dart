@@ -16,6 +16,7 @@ class HomeViewBody extends StatelessWidget {
           const CustomAppBar(),
           Expanded(
             child: CustomScrollView(
+              physics: const BouncingScrollPhysics(),
               slivers: [
                 SliverToBoxAdapter(
                   child: Column(

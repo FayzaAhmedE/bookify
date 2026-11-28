@@ -39,7 +39,7 @@ class HomeRepoImplementation implements HomeRepo {
   Future<Either<Failuer, List<BookModel>>> fetchFeaturedBooks() async {
     try {
       var data = await apiService.get(
-        endpoint: 'subjects/finance.json?limit=20',
+        endpoint: 'subjects/Wealth.json?limit=20',
       );
 
       List<BookModel> books = [];

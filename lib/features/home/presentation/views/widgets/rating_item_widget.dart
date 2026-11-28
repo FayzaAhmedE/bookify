@@ -4,7 +4,13 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class RatingItemWidget extends StatelessWidget {
-  const RatingItemWidget({super.key});
+  const RatingItemWidget({
+    super.key,
+    required this.ratingAvg,
+    required this.ratingCount,
+  });
+  final int ratingCount;
+  final double ratingAvg;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +24,7 @@ class RatingItemWidget extends StatelessWidget {
         ),
         AppSizes.gapW6,
         Text(
-          ' 4.8 ',
+          ratingAvg.toString(),
           style: AppTextStyles.textStyle16.copyWith(
             fontWeight: FontWeight.w600,
           ),
@@ -26,7 +32,10 @@ class RatingItemWidget extends StatelessWidget {
         AppSizes.gapW6,
         Opacity(
           opacity: 0.7,
-          child: Text('(2390)', style: AppTextStyles.textStyle16.copyWith()),
+          child: Text(
+            '($ratingCount)',
+            style: AppTextStyles.textStyle16.copyWith(),
+          ),
         ),
       ],
     );

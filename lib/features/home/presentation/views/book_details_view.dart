@@ -1,13 +1,15 @@
 import 'package:bookify/core/constants/app_sizes.dart';
 import 'package:bookify/core/theme/app_colors.dart';
 import 'package:bookify/core/theme/app_text_styles.dart';
+import 'package:bookify/features/home/data/models/book_model/book_model.dart';
 import 'package:bookify/features/home/presentation/views/widgets/books_details_section.dart';
 import 'package:bookify/features/home/presentation/views/widgets/recommendatio_list_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BookDetailsView extends StatelessWidget {
-  const BookDetailsView({super.key});
+  const BookDetailsView({super.key, required this.bookModel});
   static const id = "BookDetailsView";
+  final BookModel bookModel;
 
   @override
   Widget build(BuildContext context) {
@@ -41,24 +43,24 @@ class BookDetailsView extends StatelessWidget {
         ],
       ),
 
-      body: const CustomScrollView(
+      body: CustomScrollView(
         slivers: [
           SliverFillRemaining(
             hasScrollBody: false,
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 30),
+              padding: const EdgeInsets.symmetric(horizontal: 30),
               child: Column(
                 children: [
-                  BooksDetailsSection(),
+                  BooksDetailsSection(bookModel: bookModel),
                   AppSizes.gapH20,
-                  Align(
+                  const Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
                       'You can also see',
                       style: AppTextStyles.textStyle18,
                     ),
                   ),
-                  Expanded(child: AppSizes.gapH16),
+                  const Expanded(child: AppSizes.gapH16),
                   RecommendatioListView(),
                   AppSizes.gapH30,
                 ],

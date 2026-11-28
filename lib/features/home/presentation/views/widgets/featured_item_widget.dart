@@ -5,7 +5,8 @@ import 'package:bookify/features/home/presentation/views/widgets/play_action_but
 import 'package:material_ui/material_ui.dart';
 
 class FeaturedItemWidget extends StatelessWidget {
-  const FeaturedItemWidget({super.key});
+  const FeaturedItemWidget({super.key, required this.img});
+  final String img;
 
   @override
   Widget build(BuildContext context) {
@@ -13,13 +14,13 @@ class FeaturedItemWidget extends StatelessWidget {
       alignment: Alignment.topCenter,
       child: SizedBox(
         height: context.screenHeight * 0.35,
-        child: const AspectRatio(
+        child: AspectRatio(
           aspectRatio: 0.7,
           child: Stack(
             alignment: Alignment.bottomRight,
             children: [
-              Positioned.fill(child: FeaturedCoverImage()),
-              Padding(
+              Positioned.fill(child: FeaturedCoverImage(img: img,)),
+              const Padding(
                 padding: EdgeInsets.all(AppSizes.sm8),
                 child: PlayActionButton(),
               ),

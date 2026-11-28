@@ -1,3 +1,4 @@
+import 'package:bookify/features/home/data/models/book_model/book_model.dart';
 import 'package:bookify/features/home/presentation/views/widgets/newest_list_view_item.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,12 +7,13 @@ class SearchResultListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    List<BookModel> books = [];
     return ListView.builder(
       itemCount: 12,
       itemBuilder: (context, index) {
-        return const Padding(
-          padding: EdgeInsets.only(bottom: 12),
-          child: BookListViewItem(),
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: BookListViewItem(bookModel: books[index],),
         );
       },
     );

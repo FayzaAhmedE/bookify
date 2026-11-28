@@ -1,4 +1,3 @@
-import 'package:bookify/core/API/api_service.dart';
 import 'package:bookify/core/router/app_router.dart';
 import 'package:bookify/core/theme/app_theme.dart';
 import 'package:bookify/core/utils/service_locator.dart';
@@ -22,11 +21,13 @@ class Bookify extends StatelessWidget {
       providers: [
         BlocProvider(
           create: (context) =>
-              FeaturedBooksCubit(homeRepo: getIt.get<HomeRepoImplementation>()),
+              FeaturedBooksCubit(homeRepo: getIt.get<HomeRepoImplementation>())
+                ..fetchFeaturedBooks(),
         ),
         BlocProvider(
           create: (context) =>
-              NewestBooksCubit(homeRepo: getIt.get<HomeRepoImplementation>()),
+              NewestBooksCubit(homeRepo: getIt.get<HomeRepoImplementation>())
+                ..fetchNewestNooks(),
         ),
       ],
       child: MaterialApp.router(
