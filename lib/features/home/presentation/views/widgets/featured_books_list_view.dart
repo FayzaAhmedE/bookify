@@ -23,9 +23,13 @@ class FeaturedBooksListView extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               itemCount: books.length,
               itemBuilder: (context, index) {
-                return  Padding(
+                return Padding(
                   padding: const EdgeInsets.symmetric(horizontal: AppSizes.sm8),
-                  child: FeaturedItemWidget(img: "https://covers.openlibrary.org/b/id/${books[index].coverI}-L.jpg"),
+                  child: FeaturedItemWidget(
+                    bookModel: books[index],
+                    img:
+                        "https://covers.openlibrary.org/b/id/${books[index].coverI}-L.jpg",
+                  ),
                 );
               },
             ),

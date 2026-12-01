@@ -27,7 +27,7 @@ class Bookify extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               NewestBooksCubit(homeRepo: getIt.get<HomeRepoImplementation>())
-                ..fetchNewestNooks(),
+                ..fetchNewestBooks(),
         ),
       ],
       child: MaterialApp.router(
@@ -35,8 +35,6 @@ class Bookify extends StatelessWidget {
         title: 'Bookify',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.darkTheme,
-
-        // home:  const SplashView(),
       ),
     );
   }

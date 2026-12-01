@@ -6,7 +6,7 @@ class ApiService {
   final Dio _dio;
   ApiService(this._dio);
 
-  final _baseUrl = "https://openlibrary.org/";
+  final _baseUrl = "https://openlibrary.org";
 
   Future<Map<String, dynamic>> get({required String endpoint}) async {
     final response = await _dio.get('$_baseUrl$endpoint');

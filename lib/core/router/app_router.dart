@@ -8,7 +8,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 abstract class AppRouter {
-  
   static final GoRouter router = GoRouter(
     initialLocation: '/',
     routes: [
@@ -27,7 +26,8 @@ abstract class AppRouter {
           GoRoute(
             path: AppRoutes.bookDetailsView,
             builder: (BuildContext context, GoRouterState state) {
-              return const BookDetailsView(bookModel: BookModel(),);
+              final book = state.extra as BookModel;
+              return BookDetailsView(bookModel: book);
             },
           ),
           GoRoute(

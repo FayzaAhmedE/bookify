@@ -1,21 +1,29 @@
 import 'package:bookify/features/home/data/models/book_model/book_model.dart';
-import 'package:bookify/features/home/presentation/views/widgets/newest_list_view_item.dart';
+import 'package:bookify/features/search/presentation/views/widgets/search_list_view_item.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SearchResultListView extends StatelessWidget {
-  const SearchResultListView({super.key});
+  const SearchResultListView({super.key, required this.bookList});
+
+  final List<BookModel> bookList;
 
   @override
   Widget build(BuildContext context) {
-    List<BookModel> books = [];
+    if (bookList.isEmpty) {
+      return const Center(
+        child: Text('No books found.'),
+      );
+    }
+
     return ListView.builder(
-      itemCount: 12,
+      itemCount: bookList.length,
       itemBuilder: (context, index) {
         return Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: BookListViewItem(bookModel: books[index],),
+          child: SearchListViewItem(bookModel: bookList[index]),
         );
       },
     );
   }
+
 }

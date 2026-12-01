@@ -1,12 +1,12 @@
 import 'package:dio/dio.dart';
 
-abstract class Failuer {
+abstract class Failure {
   final String errMsg;
 
-  const Failuer(this.errMsg);
+  const Failure(this.errMsg);
 }
 
-class ServerFailure extends Failuer {
+class ServerFailure extends Failure {
   ServerFailure(super.errMsg);
 
   factory ServerFailure.fromDioException(DioException dioException) {

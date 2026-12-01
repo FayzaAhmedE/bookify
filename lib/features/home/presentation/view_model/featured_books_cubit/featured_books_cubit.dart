@@ -15,7 +15,7 @@ class FeaturedBooksCubit extends Cubit<FeaturedBooksState> {
     var results = await homeRepo.fetchFeaturedBooks();
     results.fold(
       (failure) {
-        emit(FeaturedBooksFailure(errMsg: failure.toString()));
+        emit(FeaturedBooksFailure(errMsg: failure.errMsg));
       },
       (books) {
         emit(FeaturedBooksSuccess(books: books));

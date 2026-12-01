@@ -19,8 +19,8 @@ class BookModel extends Equatable {
 
   factory BookModel.fromJson(Map<String, dynamic> json) => BookModel(
     authorName: (json['author_name'] as List<dynamic>?)
-    ?.map((e) => e.toString())
-    .toList(),
+        ?.map((e) => e.toString())
+        .toList(),
     coverI: json['cover_i'] as int?,
     key: json['key'] as String?,
     title: json['title'] as String?,
@@ -29,27 +29,27 @@ class BookModel extends Equatable {
   );
 
   factory BookModel.fromSubjectJson(Map<String, dynamic> json) {
-  final authorsList = (json['authors'] as List<dynamic>?)
-      ?.map((author) {
-        if (author is Map<String, dynamic>) {
-          return author['name']?.toString() ?? '';
-        }
-        return author.toString();
-      })
-      .where((name) => name.isNotEmpty)
-      .toList();
+    final authorsList = (json['authors'] as List<dynamic>?)
+        ?.map((author) {
+          if (author is Map<String, dynamic>) {
+            return author['name']?.toString() ?? '';
+          }
+          return author.toString();
+        })
+        .where((name) => name.isNotEmpty)
+        .toList();
 
-  return BookModel(
-    authorName: (authorsList != null && authorsList.isNotEmpty)
-        ? authorsList
-        : null,
-    coverI: json['cover_id'] as int?,
-    key: json['key'] as String?,
-    title: json['title'] as String?,
-    ratingsAverage: null,
-    ratingsCount: null,
-  );
-}
+    return BookModel(
+      authorName: (authorsList != null && authorsList.isNotEmpty)
+          ? authorsList
+          : null,
+      coverI: json['cover_id'] as int?,
+      key: json['key'] as String?,
+      title: json['title'] as String?,
+      ratingsAverage: null,
+      ratingsCount: null,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
     'author_name': authorName,
@@ -62,13 +62,6 @@ class BookModel extends Equatable {
 
   @override
   List<Object?> get props {
-    return [
-      authorName,
-      coverI,
-      key,
-      title,
-      ratingsAverage,
-      ratingsCount,
-    ];
+    return [authorName, coverI, key, title, ratingsAverage, ratingsCount];
   }
 }

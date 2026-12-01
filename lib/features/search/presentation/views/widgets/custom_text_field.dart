@@ -3,13 +3,15 @@ import 'package:bookify/core/theme/app_colors.dart' show AppColors;
 import 'package:material_ui/material_ui.dart';
 
 class CustomTextField extends StatelessWidget {
-  const CustomTextField({super.key});
+  const CustomTextField({super.key, required this.onSubmitted});
+  final ValueChanged<String> onSubmitted;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: TextField(
+        onSubmitted: onSubmitted,
         decoration: InputDecoration(
           hint: const Text('Search'),
           floatingLabelBehavior: FloatingLabelBehavior.always,

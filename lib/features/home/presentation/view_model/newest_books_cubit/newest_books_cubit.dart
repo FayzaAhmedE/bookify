@@ -10,12 +10,12 @@ class NewestBooksCubit extends Cubit<NewestBooksState> {
 
   final HomeRepo homeRepo;
 
-  Future<void> fetchNewestNooks() async {
+  Future<void> fetchNewestBooks() async {
     emit(NewestBooksLoading());
     var result = await homeRepo.fetchNewestBooks();
     result.fold(
       (failure) {
-        emit(NewestBooksFailure(errMsg: failure.toString()));
+        emit(NewestBooksFailure(errMsg: failure.errMsg));
       },
       (books) {
         emit(NewestBooksSuccess(books: books));

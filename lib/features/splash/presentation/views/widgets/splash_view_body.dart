@@ -7,9 +7,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SplashViewBody extends StatefulWidget {
-  final Widget nextScreen;
 
-  const SplashViewBody({super.key, required this.nextScreen});
+  const SplashViewBody({super.key,});
 
   @override
   State<SplashViewBody> createState() => _SplashViewBodyState();

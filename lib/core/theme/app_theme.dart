@@ -16,7 +16,7 @@ abstract class AppTheme {
 
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.primaryDark,
-        foregroundColor: AppColors.textPrimaryDark,
+        foregroundColor: AppColors.textPrimaryLight,
         elevation: 0,
         centerTitle: true,
       ),

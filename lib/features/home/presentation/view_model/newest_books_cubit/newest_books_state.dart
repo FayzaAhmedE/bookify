@@ -21,4 +21,5 @@ class NewestBooksFailure extends NewestBooksState {
   final String errMsg;
 
   const NewestBooksFailure({required this.errMsg});
+  
 }

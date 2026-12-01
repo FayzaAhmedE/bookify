@@ -4,6 +4,7 @@ import 'package:bookify/core/constants/assets_data.dart';
 import 'package:bookify/core/router/app_routes.dart';
 import 'package:bookify/core/theme/app_text_styles.dart';
 import 'package:bookify/features/home/data/models/book_model/book_model.dart';
+import 'package:bookify/features/home/presentation/views/widgets/featured_cover_image.dart';
 import 'package:bookify/features/home/presentation/views/widgets/rating_item_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,7 +21,8 @@ class BookListViewItem extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(AppSizes.radiusSm8),
         onTap: () {
-          GoRouter.of(context).push(AppRoutes.bookDetailsView);
+          GoRouter.of(context)
+              .push(AppRoutes.bookDetailsView, extra: bookModel);
         },
         child: SizedBox(
           height: 125,
@@ -28,13 +30,15 @@ class BookListViewItem extends StatelessWidget {
             children: [
               AspectRatio(
                 aspectRatio: 2.7 / 4,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(AppSizes.radiusSm8),
-                  child: Image.network(
-                    "https://covers.openlibrary.org/b/id/${bookModel.coverI}-L.jpg",
-                    fit: BoxFit.fill,
-                  ),
-                ),
+                child: bookModel.coverI == null
+                    ? Image.asset(
+                        'assets/images/placeholder_book.png',
+                        fit: BoxFit.contain,
+                      )
+                    : FeaturedCoverImage(
+                        img:
+                            'https://covers.openlibrary.org/b/id/${bookModel.coverI}-L.jpg',
+                      ),
               ),
               AppSizes.gapW30,
               Expanded(
@@ -70,8 +74,9 @@ class BookListViewItem extends StatelessWidget {
                           ),
                         ),
                         const Spacer(),
-                        RatingItemWidget(ratingAvg: bookModel.ratingsAverage ?? 0.0,
-                        ratingCount: bookModel.ratingsCount ?? 0,
+                        RatingItemWidget(
+                          ratingAvg: bookModel.ratingsAverage ?? 0.0,
+                          ratingCount: bookModel.ratingsCount ?? 0,
                         ),
                       ],
                     ),

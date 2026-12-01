@@ -36,7 +36,7 @@ class HomeViewBody extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SliverFillRemaining(child: NewestListView()),
+                const NewestListView(),
               ],
             ),
           ),

@@ -12,7 +12,7 @@ class FeaturedCoverImage extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       child: CachedNetworkImage(
         imageUrl: img,
-        fit: BoxFit.fill,
+        fit: BoxFit.cover,
         placeholder: (context, url) {
           return const CustomLoadingIndecator();
         },
@@ -26,4 +26,3 @@ class FeaturedCoverImage extends StatelessWidget {
     );
   }
 }
-

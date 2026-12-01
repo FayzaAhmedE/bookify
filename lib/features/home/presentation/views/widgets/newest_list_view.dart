@@ -13,21 +13,21 @@ class NewestListView extends StatelessWidget {
     return BlocBuilder<NewestBooksCubit, NewestBooksState>(
       builder: (context, state) {
         if (state is NewestBooksSuccess) {
-          return ListView.builder(
-            // physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            itemCount: state.books.length,
-            itemBuilder: (context, index) {
-              return Padding(
+          return SliverList(
+            delegate: SliverChildBuilderDelegate(
+              childCount: state.books.length,
+              (context, index){
+                return Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: BookListViewItem(bookModel: state.books[index]),
               );
-            },
+              }
+            ),
           );
         } else if (state is NewestBooksFailure) {
-          return CustomErrorWidget(errMsg: state.errMsg);
+          return SliverToBoxAdapter(child: CustomErrorWidget(errMsg: state.errMsg));
         } else {
-          return const CustomLoadingIndecator();
+          return const SliverToBoxAdapter(child: CustomLoadingIndecator());
         }
       },
     );

@@ -27,7 +27,7 @@ class BoxAction extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  '19.99 €',
+                  'Free',
                   style: AppTextStyles.textStyle20.copyWith(
                     fontWeight: FontWeight.w900,
                     color: AppColors.primaryDark,
