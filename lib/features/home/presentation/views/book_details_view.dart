@@ -60,11 +60,8 @@ class BookDetailsView extends StatelessWidget {
                 child: Column(
                   children: [
                     ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: context.screenHeight * 0.6,
-                      ),
-                      child: BooksDetailsSection(bookModel: bookModel),
-                    ),
+                      constraints: BoxConstraints(minHeight: context.screenHeight* 0.6),
+                      child: BooksDetailsSection(bookModel: bookModel)),
                     AppSizes.gapH20,
                     const Align(
                       alignment: Alignment.centerLeft,
@@ -73,9 +70,7 @@ class BookDetailsView extends StatelessWidget {
                         style: AppTextStyles.textStyle18,
                       ),
                     ),
-                    SafeArea(
-                      child: RecommendationListView(bookModel: bookModel),
-                    ),
+                    SafeArea(child: RecommendationListView(bookModel: bookModel)),
                     // AppSizes.gapH30,
                   ],
                 ),

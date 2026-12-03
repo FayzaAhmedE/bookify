@@ -118,6 +118,7 @@ class _LoginViewState extends State<LoginView> {
                                 "Sign Up",
                                 style: AppTextStyles.textStyle16.copyWith(
                                   fontFamily: AssetsData.kGTSectraFineFont,
+                                  color: Colors.lightBlueAccent
                                 ),
                               ),
                             ),

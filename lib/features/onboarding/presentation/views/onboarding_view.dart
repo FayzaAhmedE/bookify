@@ -41,7 +41,7 @@ class _OnboardingViewState extends State<OnboardingView> {
 
     if (!mounted) return;
 
-    context.go(AppRoutes.homeView);
+    context.go(AppRoutes.signup);
   }
 
   @override

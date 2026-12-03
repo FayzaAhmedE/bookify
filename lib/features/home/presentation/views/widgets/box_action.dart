@@ -53,7 +53,7 @@ class BoxAction extends StatelessWidget {
                   ),
                   child: Center(
                     child: Text(
-                      'Free preview',
+                      'preview',
                       style: AppTextStyles.textStyle16.copyWith(
                         fontWeight: FontWeight.bold,
                         color: AppColors.primaryLight,

@@ -135,38 +135,7 @@ class BooksDetailsSection extends StatelessWidget {
                 AppSizes.gapH20,
                 BoxAction(
                   onTap: () async {
-                    final rawKey = bookModel.key;
-                    if (rawKey == null || rawKey.trim().isEmpty) {
-                      CustomSnackBar.showCustomSnackBar(
-                        context,
-                        'Book link is not available for this item.',
-                        backgroundColor: const Color(0xFFD9534F),
-                        icon: Icons.error_outline,
-                      );
-                      return;
-                    }
-
-                    final cleanKey = rawKey.replaceAll('.json', '').trim();
-                    final normalizedPath = cleanKey.startsWith('/')
-                        ? cleanKey
-                        : '/$cleanKey';
-                    final uri = Uri.parse(
-                      'https://openlibrary.org$normalizedPath',
-                    );
-
-                    final launched = await launchUrl(
-                      uri,
-                      mode: LaunchMode.externalApplication,
-                    );
-
-                    if (!launched && context.mounted) {
-                      CustomSnackBar.showCustomSnackBar(
-                        context,
-                        'Could not open the book page.',
-                        backgroundColor: const Color(0xFFD9534F),
-                        icon: Icons.error_outline,
-                      );
-                    }
+                    await onTapBooksButton(context);
                   },
                 ),
               ],
@@ -181,5 +150,40 @@ class BooksDetailsSection extends StatelessWidget {
         },
       ),
     );
+  }
+
+  Future<void> onTapBooksButton(BuildContext context) async {
+    final rawKey = bookModel.key;
+    if (rawKey == null || rawKey.trim().isEmpty) {
+      CustomSnackBar.showCustomSnackBar(
+        context,
+        'Book link is not available for this item.',
+        backgroundColor: const Color(0xFFD9534F),
+        icon: Icons.error_outline,
+      );
+      return;
+    }
+    
+    final cleanKey = rawKey.replaceAll('.json', '').trim();
+    final normalizedPath = cleanKey.startsWith('/')
+        ? cleanKey
+        : '/$cleanKey';
+    final uri = Uri.parse(
+      'https://openlibrary.org$normalizedPath',
+    );
+    
+    final launched = await launchUrl(
+      uri,
+      mode: LaunchMode.externalApplication,
+    );
+    
+    if (!launched && context.mounted) {
+      CustomSnackBar.showCustomSnackBar(
+        context,
+        'Could not open the book page.',
+        backgroundColor: const Color(0xFFD9534F),
+        icon: Icons.error_outline,
+      );
+    }
   }
 }

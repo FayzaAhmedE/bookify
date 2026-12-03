@@ -126,7 +126,7 @@ class _SignUpViewState extends State<SignUpView> {
                           SizedBox(
                             width: context.screenWidth,
                             child: CustomElevatedButton(
-                              text: 'Login',
+                              text: 'Sign UP',
                               onPressed: () {
                                 BlocProvider.of<SignupCubit>(context)
                                     .signUpNewUser(
@@ -156,6 +156,7 @@ class _SignUpViewState extends State<SignUpView> {
                                   "Login",
                                   style: AppTextStyles.textStyle16.copyWith(
                                     fontFamily: AssetsData.kGTSectraFineFont,
+                                    color: Colors.lightBlueAccent
                                   ),
                                 ),
                               ),
