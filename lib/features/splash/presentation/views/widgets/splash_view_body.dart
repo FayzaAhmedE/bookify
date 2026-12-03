@@ -2,13 +2,14 @@ import 'dart:async';
 
 import 'package:bookify/core/constants/assets_data.dart';
 import 'package:bookify/core/router/app_routes.dart';
+import 'package:bookify/core/utils/service_locator.dart';
+import 'package:bookify/features/onboarding/data/repos/onboarding_repo.dart';
 import 'package:bookify/features/splash/presentation/views/widgets/smile_arc_painter.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SplashViewBody extends StatefulWidget {
-
-  const SplashViewBody({super.key,});
+  const SplashViewBody({super.key});
 
   @override
   State<SplashViewBody> createState() => _SplashViewBodyState();
@@ -106,8 +107,14 @@ class _SplashViewBodyState extends State<SplashViewBody>
 
   void navigateToHome() {
     Future.delayed(const Duration(seconds: 2), () {
+      final seenOnboarding = getIt<OnboardingRepo>().hasSeenOnboarding();
       if (!mounted) return;
-      context.go(AppRoutes.homeView);
+
+      if (seenOnboarding) {
+        context.go(AppRoutes.login);
+      } else {
+        context.go(AppRoutes.onBoarding);
+      }
     });
   }
 }

@@ -11,13 +11,16 @@ class FeaturedBooksCubit extends Cubit<FeaturedBooksState> {
   final HomeRepo homeRepo;
 
   Future<void> fetchFeaturedBooks() async {
+    if (isClosed) return;
     emit(FeaturedBooksLoading());
     var results = await homeRepo.fetchFeaturedBooks();
     results.fold(
       (failure) {
+        if (isClosed) return;
         emit(FeaturedBooksFailure(errMsg: failure.errMsg));
       },
       (books) {
+        if (isClosed) return;
         emit(FeaturedBooksSuccess(books: books));
       },
     );

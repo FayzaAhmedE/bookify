@@ -31,14 +31,14 @@ abstract class AppTextStyles {
     fontWeight: FontWeight.w500,
     color: AppColors.textPrimaryLight,
   );
-  static TextStyle title24 = TextStyle(
+  static const TextStyle title24 = TextStyle(
     fontSize: 24,
     fontFamily: AssetsData.kGTSectraFineFont,
     fontWeight: FontWeight.bold,
     color: AppColors.textPrimaryLight,
   );
 
-  static TextStyle title30 = TextStyle(
+  static const TextStyle title30 = TextStyle(
     fontSize: 30,
     fontFamily: AssetsData.kGTSectraFineFont,
     fontWeight: FontWeight.bold,

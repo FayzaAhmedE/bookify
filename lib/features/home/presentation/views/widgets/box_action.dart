@@ -1,12 +1,11 @@
 import 'package:bookify/core/constants/app_sizes.dart';
-import 'package:bookify/core/router/app_routes.dart';
 import 'package:bookify/core/theme/app_colors.dart';
 import 'package:bookify/core/theme/app_text_styles.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BoxAction extends StatelessWidget {
-  const BoxAction({super.key});
+  const BoxAction({super.key, this.onTap});
+  final Function()? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -42,9 +41,7 @@ class BoxAction extends StatelessWidget {
               // borderRadius: BorderRadius.circular(AppSizes.radiusSm8),
               child: InkWell(
                 borderRadius: BorderRadius.circular(AppSizes.radiusSm8),
-                onTap: () {
-                  GoRouter.of(context).push(AppRoutes.bookDetailsView);
-                },
+                onTap: onTap,
                 child: Container(
                   height: 50,
                   decoration: const BoxDecoration(

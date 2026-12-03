@@ -15,7 +15,7 @@ class HomeRepoImplementation implements HomeRepo {
   Future<Either<Failure, List<BookModel>>> fetchNewestBooks() async {
     try {
       var data = await apiService.get(
-        endpoint: '/search.json?q=fiction&limit=20',
+        endpoint: '/search.json?q=programming&limit=20',
       );
 
       List<BookModel> books = [];

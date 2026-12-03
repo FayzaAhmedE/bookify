@@ -4,4 +4,10 @@ abstract class AppRoutes {
   static String bookDetailsView = "BookDetailsView";
 
   static String searchView = "SearchView";
+
+  static String onBoarding = "onBoarding";
+
+  static String login = "login";
+  
+  static String signup = "signup";
 }

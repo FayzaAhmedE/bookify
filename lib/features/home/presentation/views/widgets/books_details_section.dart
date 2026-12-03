@@ -4,6 +4,7 @@ import 'package:bookify/core/utils/extensions.dart';
 import 'package:bookify/core/utils/service_locator.dart';
 import 'package:bookify/core/utils/widgets/custom_error_widget.dart';
 import 'package:bookify/core/utils/widgets/custom_loading_indecator.dart';
+import 'package:bookify/features/Auth/presentation/views/widgets/custom_snack_bar.dart';
 import 'package:bookify/features/home/data/models/book_model/book_model.dart';
 import 'package:bookify/features/home/data/repos/home_repo_implementation.dart';
 import 'package:bookify/features/home/presentation/view_model/book_details_cubit/book_details_cubit.dart';
@@ -14,6 +15,7 @@ import 'package:bookify/features/home/presentation/views/widgets/featured_cover_
 import 'package:bookify/features/home/presentation/views/widgets/rating_item_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class BooksDetailsSection extends StatelessWidget {
   const BooksDetailsSection({super.key, required this.bookModel});
@@ -34,13 +36,12 @@ class BooksDetailsSection extends StatelessWidget {
         listener: (context, state) {
           if (state is BookDetailsSuccess) {
             final subject = getMainSubject(state.bookDetails.subjects);
-          if (subject != null) {
-          context.read<SimilarBooksCubit>().fetchSimilarBooks(
-            subject: subject,
-          );
-        }
+            if (subject != null) {
+              context.read<SimilarBooksCubit>().fetchSimilarBooks(
+                subject: subject,
+              );
+            }
           }
-          
         },
         builder: (context, state) {
           if (state is BookDetailsLoading) {
@@ -132,7 +133,42 @@ class BooksDetailsSection extends StatelessWidget {
                   ),
                 ),
                 AppSizes.gapH20,
-                const BoxAction(),
+                BoxAction(
+                  onTap: () async {
+                    final rawKey = bookModel.key;
+                    if (rawKey == null || rawKey.trim().isEmpty) {
+                      CustomSnackBar.showCustomSnackBar(
+                        context,
+                        'Book link is not available for this item.',
+                        backgroundColor: const Color(0xFFD9534F),
+                        icon: Icons.error_outline,
+                      );
+                      return;
+                    }
+
+                    final cleanKey = rawKey.replaceAll('.json', '').trim();
+                    final normalizedPath = cleanKey.startsWith('/')
+                        ? cleanKey
+                        : '/$cleanKey';
+                    final uri = Uri.parse(
+                      'https://openlibrary.org$normalizedPath',
+                    );
+
+                    final launched = await launchUrl(
+                      uri,
+                      mode: LaunchMode.externalApplication,
+                    );
+
+                    if (!launched && context.mounted) {
+                      CustomSnackBar.showCustomSnackBar(
+                        context,
+                        'Could not open the book page.',
+                        backgroundColor: const Color(0xFFD9534F),
+                        icon: Icons.error_outline,
+                      );
+                    }
+                  },
+                ),
               ],
             );
           } else if (state is BookDetailsFailure) {

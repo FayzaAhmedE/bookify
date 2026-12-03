@@ -1,6 +1,7 @@
 import 'package:bookify/core/constants/app_sizes.dart';
 import 'package:bookify/core/theme/app_colors.dart';
 import 'package:bookify/core/theme/app_text_styles.dart';
+import 'package:bookify/core/utils/extensions.dart';
 import 'package:bookify/core/utils/service_locator.dart';
 import 'package:bookify/features/home/data/models/book_model/book_model.dart';
 import 'package:bookify/features/home/data/repos/home_repo_implementation.dart';
@@ -19,6 +20,7 @@ class BookDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         leading: IconButton(
           onPressed: () {
             GoRouter.of(context).pop();
@@ -45,16 +47,24 @@ class BookDetailsView extends StatelessWidget {
       ),
 
       body: BlocProvider(
-        create: (context) => SimilarBooksCubit(
-          getIt.get<HomeRepoImplementation>(),),
+        create: (context) =>
+            SimilarBooksCubit(getIt.get<HomeRepoImplementation>()),
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 30),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 30,
+                  vertical: 18,
+                ),
                 child: Column(
                   children: [
-                    BooksDetailsSection(bookModel: bookModel),
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: context.screenHeight * 0.6,
+                      ),
+                      child: BooksDetailsSection(bookModel: bookModel),
+                    ),
                     AppSizes.gapH20,
                     const Align(
                       alignment: Alignment.centerLeft,
@@ -63,7 +73,9 @@ class BookDetailsView extends StatelessWidget {
                         style: AppTextStyles.textStyle18,
                       ),
                     ),
-                    RecommendationListView(bookModel: bookModel,),
+                    SafeArea(
+                      child: RecommendationListView(bookModel: bookModel),
+                    ),
                     // AppSizes.gapH30,
                   ],
                 ),

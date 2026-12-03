@@ -16,18 +16,22 @@ class NewestListView extends StatelessWidget {
           return SliverList(
             delegate: SliverChildBuilderDelegate(
               childCount: state.books.length,
-              (context, index){
+              (context, index) {
                 return Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: BookListViewItem(bookModel: state.books[index]),
-              );
-              }
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: BookListViewItem(bookModel: state.books[index]),
+                );
+              },
             ),
           );
         } else if (state is NewestBooksFailure) {
-          return SliverToBoxAdapter(child: CustomErrorWidget(errMsg: state.errMsg));
+          return SliverToBoxAdapter(
+            child: CustomErrorWidget(errMsg: state.errMsg),
+          );
         } else {
-          return const SliverToBoxAdapter(child: CustomLoadingIndecator());
+          return const SliverToBoxAdapter(
+            child: Center(child: CustomLoadingIndecator()),
+          );
         }
       },
     );

@@ -17,18 +17,22 @@ class SearchCubit extends Cubit<SearchCubitState> {
       return;
     }
 
+    if (isClosed) return;
     emit(SearchLoading());
 
     final results = await searchRepo.searchBooks(query: trimmed);
 
     results.fold(
       (failure) {
+        if (isClosed) return;
         emit(SearchFailure(errMsg: failure.errMsg));
       },
       (books) {
         if (books.isEmpty) {
+          if (isClosed) return;
           emit(SearchEmpty(queryOrCategory: trimmed));
         } else {
+          if (isClosed) return;
           emit(SearchSuccess(books: books, activeLabel: trimmed));
         }
       },

@@ -12,14 +12,17 @@ class SimilarBooksCubit extends Cubit<SimilarBooksState> {
   Future<void> fetchSimilarBooks({
     required String subject,
   }) async {
+    if (isClosed) return;
     emit(SimilarBooksLoading());
     var res = await homeRepo.fetchSimilarBooks(subject: subject);
 
     res.fold(
       (failure) {
+        if (isClosed) return;
         emit(SimilarBooksFailure(errMsg: failure.errMsg));
       },
       (books) {
+        if (isClosed) return;
         emit(SimilarBooksSuccess(books: books));
       },
     );
